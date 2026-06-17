@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva: Triggers (Disparadores) en Bases de Datos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .pulse-highlight {
+            animation: pulse-bg 1.5s infinite;
+        }
+        @keyframes pulse-bg {
+            0%, 100% { background-color: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.4); }
+            50% { background-color: rgba(16, 185, 129, 0.25); border-color: rgba(16, 185, 129, 0.8); }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+
+    <!-- Header / Hero Section -->
+    <header class="relative overflow-hidden bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-900 pt-12 pb-8 border-b border-slate-800">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(99,102,241,0.15),transparent_50%)]"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-1.5 text-xs font-semibold text-indigo-400 mb-6 uppercase tracking-wider">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Guía de Estudio Avanzada
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-indigo-400 bg-clip-text text-transparent">
+                Disparadores (Triggers)
+            </h1>
+            <p class="mt-3 text-lg text-slate-400 max-w-2xl">
+                Infografía dinámica interactiva diseñada en base a tu módulo de trabajo <strong class="text-indigo-400 code-font">"3.3. Triggers (1).xlsx"</strong>. Domina el flujo automatizado en bases de datos.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- SECTION 1: ¿Qué es un Trigger? (Concepto Esencial) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <h2 class="text-3xl font-bold flex items-center gap-3">
+                    <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 text-lg font-bold border border-indigo-500/20">01</span>
+                    ¿Qué es un Trigger?
+                </h2>
+                <p class="text-slate-300 leading-relaxed text-lg">
+                    Un <span class="text-indigo-400 font-semibold">Trigger</span> (o disparador) es un bloque de código SQL que se ejecuta de forma <strong class="text-white">automática</strong> en respuesta a un evento específico (como insertar, actualizar o borrar datos) dentro de una tabla de la base de datos.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-5 hover:border-indigo-500/30 transition-all">
+                        <div class="text-indigo-400 font-bold text-lg mb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            Garantía de Reglas
+                        </div>
+                        <p class="text-sm text-slate-400">Protege la integridad de tus datos aplicando restricciones personalizadas que no pueden ser saltadas por la aplicación cliente.</p>
+                    </div>
+                    <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-5 hover:border-indigo-500/30 transition-all">
+                        <div class="text-emerald-400 font-bold text-lg mb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                            Auditoría Silenciosa
+                        </div>
+                        <p class="text-sm text-slate-400">Registra de forma automática quién, cuándo y qué se modificó en las tablas críticas para un control forense inquebrantable.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Graphic Block -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-indigo-950/40 to-slate-800/40 border border-slate-800 rounded-3xl p-8 relative">
+                <div class="absolute -top-4 -right-4 bg-indigo-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">Estructura ECA</div>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-pink-500/20 text-pink-400 p-2.5 rounded-xl border border-pink-500/30 font-bold code-font text-sm">Evento</div>
+                        <div>
+                            <h4 class="font-bold text-white">¿Qué ocurrió?</h4>
+                            <p class="text-xs text-slate-400 mt-1">Un cambio en los datos: INSERT, UPDATE o DELETE en la tabla especificada.</p>
+                        </div>
+                    </div>
+                    <div class="w-0.5 h-6 bg-slate-700 ml-6"></div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-amber-500/20 text-amber-400 p-2.5 rounded-xl border border-amber-500/30 font-bold code-font text-sm">Tiempo</div>
+                        <div>
+                            <h4 class="font-bold text-white">¿Cuándo actuar?</h4>
+                            <p class="text-xs text-slate-400 mt-1">Define si el disparador actúa antes (BEFORE) o después (AFTER) de aplicar el cambio.</p>
+                        </div>
+                    </div>
+                    <div class="w-0.5 h-6 bg-slate-700 ml-6"></div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-emerald-500/20 text-emerald-400 p-2.5 rounded-xl border border-emerald-500/30 font-bold code-font text-sm">Acción</div>
+                        <div>
+                            <h4 class="font-bold text-white">¿Qué hacer?</h4>
+                            <p class="text-xs text-slate-400 mt-1">El script SQL que se ejecuta de forma automática (escribir auditorías, validar stock, etc.).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Flujo de Ejecución (Visualización Interactiva) -->
+        <section class="bg-slate-800/30 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-bold text-white">Flujo de Eventos de Base de Datos</h2>
+                <p class="text-slate-400 text-sm mt-2">Haz clic en cada paso para ver la diferencia de procesamiento entre un trigger de tipo <span class="text-amber-400 font-semibold">BEFORE</span> y uno <span class="text-emerald-400 font-semibold">AFTER</span>.</p>
+            </div>
+
+            <!-- Pipeline Diagram -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-stretch relative">
+                <!-- Step 1 -->
+                <div class="bg-slate-800/80 border border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/40 transition">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-wide">Paso 01</span>
+                        <h3 class="font-bold text-white mt-1">Consulta SQL</h3>
+                        <p class="text-xs text-slate-400 mt-2">La aplicación o usuario ejecuta una acción, por ejemplo una consulta de actualización de saldo.</p>
+                    </div>
+                    <div class="mt-4 code-font text-[10px] bg-slate-950 p-2 rounded text-indigo-300 overflow-x-auto">
+                        UPDATE cuentas SET saldo = 100 WHERE id = 1;
+                    </div>
+                </div>
+                
+                <!-- Arrow / Connection -->
+                <div class="hidden md:flex items-center justify-center text-slate-600">
+                    <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
+
+                <!-- Step 2 (BEFORE) -->
+                <div class="bg-amber-950/30 border border-amber-500/30 p-5 rounded-2xl flex flex-col justify-between hover:border-amber-500/60 transition">
+                    <div>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wide">Paso 02: BEFORE</span>
+                        <h3 class="font-bold text-white mt-1">Validación Previa</h3>
+                        <p class="text-xs text-slate-300 mt-2">Ideal para interceptar y verificar datos. ¡Aquí puedes alterar los valores entrantes usando la variable <code class="text-amber-300 code-font">NEW</code>!</p>
+                    </div>
+                    <div class="mt-4 text-[11px] text-amber-400 bg-amber-950/50 p-2.5 rounded border border-amber-500/20">
+                        🔑 <strong class="text-white">Úsalo para:</strong> Evitar saldos negativos antes de guardar.
+                    </div>
+                </div>
+
+                <!-- Arrow / Connection -->
+                <div class="hidden md:flex items-center justify-center text-slate-600">
+                    <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
+
+                <!-- Step 3 (AFTER) -->
+                <div class="bg-emerald-950/30 border border-emerald-500/30 p-5 rounded-2xl flex flex-col justify-between hover:border-emerald-500/60 transition">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wide">Paso 03: AFTER</span>
+                        <h3 class="font-bold text-white mt-1">Acción Posterior</h3>
+                        <p class="text-xs text-slate-300 mt-2">Se ejecuta después de que los cambios se confirman en el disco. No puedes modificar los valores de <code class="text-emerald-300 code-font">NEW</code>.</p>
+                    </div>
+                    <div class="mt-4 text-[11px] text-emerald-400 bg-emerald-950/50 p-2.5 rounded border border-emerald-500/20">
+                        📝 <strong class="text-white">Úsalo para:</strong> Escribir registros en tablas de auditoría.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SIMULADOR DE TRIGGERS INTERACTIVO (WOW FACTOR) -->
+        <section class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold flex items-center gap-3">
+                        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 text-lg font-bold border border-emerald-500/20">02</span>
+                        Simulador de Triggers en Acción
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Ejecuta acciones simuladas sobre la tabla de productos de tecnología y observa cómo reaccionan los triggers en tiempo real.</p>
+                </div>
+                <!-- Reset Button -->
+                <button onclick="resetSimulator()" class="self-start md:self-auto px-4 py-2 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl transition border border-slate-700 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17"/></svg>
+                    Reiniciar Simulador
+                </button>
+            </div>
+
+            <!-- Simulator Workspace Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Panel de Controles e Historial (Left: 5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 space-y-5">
+                        <h3 class="font-bold text-white text-lg border-b border-slate-700 pb-2">Consola de Control</h3>
+                        
+                        <div class="space-y-4">
+                            <!-- Action 1: INSERT -->
+                            <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-700 space-y-2">
+                                <span class="text-xs font-bold text-purple-400">OPERACIÓN: INSERT</span>
+                                <p class="text-xs text-slate-400">Simula agregar un nuevo dispositivo. El trigger <span class="text-amber-400">BEFORE INSERT</span> asegurará un precio positivo.</p>
+                                <button onclick="simulateInsert()" class="w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-lg transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/10">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                    Insertar "Tablet iPad" ($450)
+                                </button>
+                            </div>
+
+                            <!-- Action 2: UPDATE (Stock) -->
+                            <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-700 space-y-2">
+                                <span class="text-xs font-bold text-blue-400">OPERACIÓN: UPDATE</span>
+                                <p class="text-xs text-slate-400">Simula actualizar el inventario. El trigger <span class="text-emerald-400">AFTER UPDATE</span> creará un registro de auditoría.</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="simulateUpdate(1, -2)" class="py-2 px-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs rounded-lg transition border border-slate-700">
+                                        Vender 2 Laptops (-2)
+                                    </button>
+                                    <button onclick="simulateUpdate(2, 5)" class="py-2 px-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs rounded-lg transition border border-slate-700">
+                                        Restablecer Stock (+5)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Action 3: DELETE (Audit trigger) -->
+                            <div class="p-3 bg-slate-900/50 rounded-xl border border-slate-700 space-y-2">
+                                <span class="text-xs font-bold text-rose-400">OPERACIÓN: DELETE</span>
+                                <p class="text-xs text-slate-400">Elimina un producto. El trigger guardará una alerta crítica en la auditoría.</p>
+                                <button onclick="simulateDelete(2)" class="w-full py-2 px-3 bg-rose-950/50 hover:bg-rose-900 text-rose-200 hover:text-white font-semibold text-xs rounded-lg transition-all flex items-center justify-center gap-2 border border-rose-800/40">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    Eliminar "Auriculares"
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Log Tracker -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Historial del Servidor (Logs)</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        </div>
+                        <div id="logConsole" class="h-44 overflow-y-auto space-y-2 code-font text-xs text-slate-300 pr-2">
+                            <div class="text-slate-500">[Sistema] Base de datos en línea. Esperando comando...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tablas de la Base de Datos (Right: 7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Table 1: MAIN PRODUCTS TABLE -->
+                    <div class="bg-slate-800/85 border border-slate-700 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-24 h-24 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">
+                                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+                                Tabla: <code class="text-indigo-300">tbl_productos</code>
+                            </h4>
+                            <span class="text-xs text-slate-400">Tabla Principal</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-slate-300">
+                                <thead class="text-xs text-slate-400 uppercase bg-slate-900/60">
+                                    <tr>
+                                        <th class="p-3 rounded-l-lg">ID</th>
+                                        <th class="p-3">Nombre del Producto</th>
+                                        <th class="p-3">Precio</th>
+                                        <th class="p-3 rounded-r-lg text-right">Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTableBody" class="divide-y divide-slate-700/50">
+                                    <!-- Dynamic rows loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Table 2: AUDIT LOGS TABLE -->
+                    <div class="bg-slate-800/85 border border-slate-700 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-2xl"></div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">
+                                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                Tabla: <code class="text-emerald-300">tbl_auditoria</code>
+                            </h4>
+                            <span class="text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Modificada por Triggers</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-300">
+                                <thead class="text-slate-400 uppercase bg-slate-900/60">
+                                    <tr>
+                                        <th class="p-3 rounded-l-lg">Audit ID</th>
+                                        <th class="p-3">Operación</th>
+                                        <th class="p-3">Detalle del Cambio</th>
+                                        <th class="p-3 rounded-r-lg text-right">Fecha/Hora</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="auditTableBody" class="divide-y divide-slate-700/50">
+                                    <!-- Dynamic rows loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Diferencias Clave (Old vs New) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-gradient-to-br from-slate-800 to-indigo-950/30 border border-slate-700/60 rounded-3xl p-6 md:p-8 space-y-4">
+                <div class="text-amber-400 font-bold text-lg flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-sm border border-amber-500/20">OLD</span>
+                    Variable OLD (Estado Anterior)
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Representa el registro original antes de que fuera modificado por una operación <code class="text-amber-300 code-font">UPDATE</code> o <code class="text-amber-300 code-font">DELETE</code>. 
+                </p>
+                <ul class="space-y-2.5 text-xs text-slate-400 pt-2">
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4.5 h-4.5 text-amber-500/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Solo de lectura (No se puede reescribir).
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4.5 h-4.5 text-amber-500/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Disponible en eventos de tipo <strong class="text-slate-300">UPDATE</strong> y <strong class="text-slate-300">DELETE</strong>.
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4.5 h-4.5 text-amber-500/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        No existe en un evento <strong class="text-red-400">INSERT</strong> (porque no hay datos antiguos).
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-800 to-emerald-950/30 border border-slate-700/60 rounded-3xl p-6 md:p-8 space-y-4">
+                <div class="text-emerald-400 font-bold text-lg flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-sm border border-emerald-500/20">NEW</span>
+                    Variable NEW (Estado Nuevo)
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Representa el nuevo registro que se desea insertar o el registro ya modificado tras un <code class="text-emerald-300 code-font">UPDATE</code>.
+                </p>
+                <ul class="space-y-2.5 text-xs text-slate-400 pt-2">
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4.5 h-4.5 text-emerald-500/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Se puede modificar su valor en un trigger <strong class="text-slate-300">BEFORE</strong>.
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4.5 h-4.5 text-emerald-500/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Disponible en eventos <strong class="text-slate-300">INSERT</strong> y <strong class="text-slate-300">UPDATE</strong>.
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4.5 h-4.5 text-emerald-500/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        No existe en un evento <strong class="text-red-400">DELETE</strong> (porque el dato se destruye).
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Sintaxis Práctica SQL -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                Sintaxis Esencial: Plantilla Práctica
+            </h2>
+            <div class="bg-slate-950 rounded-2xl p-6 border border-slate-800 overflow-x-auto">
+                <pre class="text-sm code-font text-indigo-300 leading-relaxed">
+<span class="text-purple-400 font-bold">DELIMITER</span> //
+
+<span class="text-purple-400 font-bold">CREATE TRIGGER</span> trg_nombre_del_trigger
+<span class="text-amber-400 font-bold">BEFORE UPDATE</span> <span class="text-purple-400 font-bold">ON</span> nombre_tabla
+<span class="text-purple-400 font-bold">FOR EACH ROW</span>
+<span class="text-purple-400 font-bold">BEGIN</span>
+    <span class="text-slate-500">-- 1. Estructura Condicional / Validación</span>
+    <span class="text-purple-400 font-bold">IF</span> NEW.precio &lt; 0 <span class="text-purple-400 font-bold">THEN</span>
+        <span class="text-slate-500">-- 2. Modificación de Datos Entrantes (Solo en BEFORE)</span>
+        <span class="text-purple-400 font-bold">SET</span> NEW.precio = 0;
+    <span class="text-purple-400 font-bold">END IF</span>;
+<span class="text-purple-400 font-bold">END</span> //
+
+<span class="text-purple-400 font-bold">DELIMITER</span> ;</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-12 mt-16">
+        <div class="max-w-6xl mx-auto px-6 text-center text-sm text-slate-500 space-y-4">
+            <p>Infografía Educativa Avanzada de Bases de Datos.</p>
+            <p class="text-xs">Soporte y Modelado alineado con las columnas y flujos analizados en <strong class="text-slate-400">"3.3. Triggers (1).xlsx"</strong>.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SIMULATOR JAVASCRIPT -->
+    <script>
+        // State variables
+        let products = [
+            { id: 1, name: "Computadora Laptop", price: 899.99, stock: 12 },
+            { id: 2, name: "Auriculares Inalámbricos", price: 79.99, stock: 45 }
+        ];
+
+        let audits = [
+            { id: 101, operation: "INIT", detail: "Tabla tbl_productos inicializada con datos predeterminados.", timestamp: "12:00:00" }
+        ];
+
+        let auditIdCounter = 102;
+        let lastActionedProductId = null;
+
+        // Initialize display
+        function updateTables() {
+            // Render Products
+            const prodBody = document.getElementById('productsTableBody');
+            prodBody.innerHTML = '';
+            products.forEach(p => {
+                const isHighlighted = p.id === lastActionedProductId;
+                const rowClass = isHighlighted ? 'pulse-highlight font-semibold' : '';
+                prodBody.innerHTML += `
+                    <tr class="transition-all ${rowClass} hover:bg-slate-700/20">
+                        <td class="p-3 font-mono text-xs text-indigo-400">${p.id}</td>
+                        <td class="p-3 text-white font-medium">${p.name}</td>
+                        <td class="p-3 text-emerald-400">$${p.price.toFixed(2)}</td>
+                        <td class="p-3 text-right ${p.stock < 10 ? 'text-rose-400 font-bold' : 'text-slate-300'}">${p.stock} u.</td>
+                    </tr>
+                `;
+            });
+
+            // Render Audits
+            const auditBody = document.getElementById('auditTableBody');
+            auditBody.innerHTML = '';
+            audits.slice().reverse().forEach(a => {
+                let badgeColor = "bg-slate-700 text-slate-300";
+                if(a.operation === "INSERT") badgeColor = "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20";
+                if(a.operation === "UPDATE") badgeColor = "bg-blue-500/10 text-blue-400 border border-blue-500/20";
+                if(a.operation === "DELETE") badgeColor = "bg-rose-500/10 text-rose-400 border border-rose-500/20";
+
+                auditBody.innerHTML += `
+                    <tr class="hover:bg-slate-700/10 transition-colors">
+                        <td class="p-3 font-mono text-slate-500">AUD-${a.id}</td>
+                        <td class="p-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${badgeColor}">
+                                ${a.operation}
+                            </span>
+                        </td>
+                        <td class="p-3 text-slate-300 text-xs">${a.detail}</td>
+                        <td class="p-3 text-right font-mono text-slate-500 text-[11px]">${a.timestamp}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Logging helper
+        function logMessage(sender, message, type = "info") {
+            const consoleEl = document.getElementById('logConsole');
+            let color = "text-indigo-400";
+            if (type === "success") color = "text-emerald-400";
+            if (type === "warning") color = "text-amber-400 font-semibold";
+            if (type === "danger") color = "text-rose-400 font-bold";
+
+            const timeStr = new Date().toTimeString().split(' ')[0];
+            const newLog = document.createElement('div');
+            newLog.innerHTML = `<span class="text-slate-500">[${timeStr}]</span> <span class="${color}">[${sender}]</span> ${message}`;
+            consoleEl.appendChild(newLog);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        // Action: INSERT simulation
+        function simulateInsert() {
+            logMessage("Usuario", "Iniciando: INSERT INTO tbl_productos (id, nombre, precio, stock)...");
+            
+            // Simulating BEFORE INSERT Trigger
+            logMessage("Trigger: BEFORE INSERT", "Evaluando consistencia de datos...", "warning");
+            setTimeout(() => {
+                const newProduct = {
+                    id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+                    name: "Tablet iPad",
+                    price: 450.00,
+                    stock: 25
+                };
+                
+                logMessage("Trigger: BEFORE INSERT", `✓ Precio de la Tablet validado ($${newProduct.price}). Es positivo.`, "success");
+                
+                products.push(newProduct);
+                lastActionedProductId = newProduct.id;
+                updateTables();
+                logMessage("Servidor DB", `Registro insertado correctamente en base de datos.`, "success");
+
+                // AFTER INSERT trigger
+                setTimeout(() => {
+                    logMessage("Trigger: AFTER INSERT", "Registrando inserción en el historial de auditoría...", "warning");
+                    audits.push({
+                        id: auditIdCounter++,
+                        operation: "INSERT",
+                        detail: `Producto '${newProduct.name}' agregado con un inventario inicial de ${newProduct.stock} unidades.`,
+                        timestamp: new Date().toTimeString().split(' ')[0]
+                    });
+                    updateTables();
+                    logMessage("Servidor DB", "Operación finalizada de forma segura.", "success");
+                }, 1000);
+            }, 1000);
+        }
+
+        // Action: UPDATE simulation
+        function simulateUpdate(id, deltaStock) {
+            const product = products.find(p => p.id === id);
+            if (!product) {
+                logMessage("Error", "Producto no encontrado para actualizar.", "danger");
+                return;
+            }
+
+            logMessage("Usuario", `Iniciando: UPDATE tbl_productos SET stock = stock + (${deltaStock}) WHERE id = ${id}...`);
+            
+            // BEFORE UPDATE validation
+            logMessage("Trigger: BEFORE UPDATE", `Comprobando niveles de inventario de '${product.name}'...`, "warning");
+            
+            setTimeout(() => {
+                const targetStock = product.stock + deltaStock;
+                if(targetStock < 0) {
+                    logMessage("Trigger: BEFORE UPDATE", `❌ ERROR: El cambio llevaría el inventario a negativo (${targetStock}). Acción abortada.`, "danger");
+                    return;
+                }
+
+                logMessage("Trigger: BEFORE UPDATE", `✓ El stock final será de ${targetStock} u. Transacción autorizada.`, "success");
+                
+                const oldStock = product.stock;
+                product.stock = targetStock;
+                lastActionedProductId = id;
+                updateTables();
+                logMessage("Servidor DB", `Stock de '${product.name}' actualizado en tabla tbl_productos.`, "success");
+
+                // AFTER UPDATE trigger (Auditing)
+                setTimeout(() => {
+                    logMessage("Trigger: AFTER UPDATE", `Creando bitácora de actualización de inventario...`, "warning");
+                    audits.push({
+                        id: auditIdCounter++,
+                        operation: "UPDATE",
+                        detail: `El producto '${product.name}' cambió su stock de ${oldStock} a ${product.stock} unidades.`,
+                        timestamp: new Date().toTimeString().split(' ')[0]
+                    });
+                    updateTables();
+                    logMessage("Servidor DB", "Actualización y registro de auditoría completados con éxito.", "success");
+                }, 1000);
+            }, 1000);
+        }
+
+        // Action: DELETE simulation
+        function simulateDelete(id) {
+            const pIdx = products.findIndex(p => p.id === id);
+            if (pIdx === -1) {
+                logMessage("Error", "Producto ya fue eliminado o no existe.", "danger");
+                return;
+            }
+            const deletedProdName = products[pIdx].name;
+
+            logMessage("Usuario", `Iniciando: DELETE FROM tbl_productos WHERE id = ${id}...`);
+            
+            // BEFORE DELETE (no action needed here)
+            logMessage("Trigger: BEFORE DELETE", "Preparando remoción del registro...", "warning");
+            
+            setTimeout(() => {
+                products.splice(pIdx, 1);
+                lastActionedProductId = null;
+                updateTables();
+                logMessage("Servidor DB", `El producto '${deletedProdName}' ha sido removido de tbl_productos.`, "success");
+
+                // AFTER DELETE (important audit log)
+                setTimeout(() => {
+                    logMessage("Trigger: AFTER DELETE", `⚠️ ALERTA: Registrando remoción crítica en tabla de auditoría.`, "danger");
+                    audits.push({
+                        id: auditIdCounter++,
+                        operation: "DELETE",
+                        detail: `¡ALERTA! El producto '${deletedProdName}' fue ELIMINADO permanentemente del catálogo activo.`,
+                        timestamp: new Date().toTimeString().split(' ')[0]
+                    });
+                    updateTables();
+                    logMessage("Servidor DB", "Acción terminada con guardado de auditoría.", "success");
+                }, 1000);
+            }, 1000);
+        }
+
+        // Reset Simulator
+        function resetSimulator() {
+            products = [
+                { id: 1, name: "Computadora Laptop", price: 899.99, stock: 12 },
+                { id: 2, name: "Auriculares Inalámbricos", price: 79.99, stock: 45 }
+            ];
+            audits = [
+                { id: 101, operation: "INIT", detail: "Tabla tbl_productos inicializada con datos predeterminados.", timestamp: "12:00:00" }
+            ];
+            auditIdCounter = 102;
+            lastActionedProductId = null;
+            document.getElementById('logConsole').innerHTML = '<div class="text-slate-500">[Sistema] Base de datos en línea. Esperando comando...</div>';
+            updateTables();
+            logMessage("Sistema", "Simulador reiniciado correctamente.");
+        }
+
+        // First render
+        updateTables();
+    </script>
+</body>
+</html>
